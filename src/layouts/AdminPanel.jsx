@@ -41,6 +41,29 @@ export default function AdminPanel({ onLogout = () => { window.location.assign("
     loadRecords();
   }, []);
 
+  const exportRecords = () => {
+    try {
+      const raw = localStorage.getItem("ykos_admin_records");
+      const saved = raw ? JSON.parse(raw) : null;
+      if (!Array.isArray(saved) || saved.length === 0) {
+        window.alert("Bu tarayıcıda yedeklenecek kayıt bulunamadı.");
+        return;
+      }
+
+      const url = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `tuditam-haber-yedegi-${saved.length}-kayit-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      console.error("Haber yedeği hazırlanamadı:", error);
+      window.alert("Haber yedeği hazırlanamadı. Tarayıcı verilerinizi koruyun.");
+    }
+  };
+
   const handleMainImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
@@ -174,6 +197,10 @@ export default function AdminPanel({ onLogout = () => { window.location.assign("
             Yetki: <b style={{ color: "#00ff7f" }}>{userRole.toUpperCase()}</b> | Toplam Arşiv: <b>{records.length}</b> | Onay Bekleyen: <b style={{ color: "#eab308" }}>{pendingRecords.length}</b>
           </div>
         </div>
+        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", justifyContent: "flex-end" }}>
+          <button type="button" onClick={exportRecords} style={{ background: "#ffd700", color: "#000", border: "none", borderRadius: "5px", padding: "6px 12px", fontWeight: "bold", cursor: "pointer" }}>
+            Haberleri Yedekle
+          </button>
         <button
           type="button"
           onClick={onLogout}
@@ -181,6 +208,7 @@ export default function AdminPanel({ onLogout = () => { window.location.assign("
         >
           Çıkış Yap
         </button>
+        </div>
       </div>
 
       {/* 2 SÜTUNLU GÖVDE */}
