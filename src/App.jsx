@@ -45,6 +45,91 @@ function getViewFromLocation() {
   return { view: pathToView?.[0] || "dashboard", contentId: null };
 }
 
+const ADMIN_UID = "DsKyUsPOLwWPS6drbm70n7pI83z1";
+
+function AdminAccess({ onExit }) {
+  const [client, setClient] = useState(null);
+  const [ready, setReady] = useState(false);
+  const [user, setUser] = useState(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    let unsubscribe;
+    Promise.all([import("firebase/auth"), import("./data/firebase")])
+      .then(([sdk, firebase]) => {
+        if (!active) return;
+        const auth = sdk.getAuth(firebase.default);
+        return sdk.setPersistence(auth, sdk.browserSessionPersistence).then(() => {
+          if (!active) return;
+          setClient({ sdk, auth });
+          unsubscribe = sdk.onAuthStateChanged(auth, (account) => {
+            setUser(account);
+            setReady(true);
+          });
+        });
+      })
+      .catch(() => {
+        if (active) setError("Yönetici giriş hizmetine ulaşılamadı.");
+      });
+    return () => {
+      active = false;
+      unsubscribe?.();
+    };
+  }, []);
+
+  const login = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const { sdk, auth } = client;
+      const { user: account } = await sdk.signInWithEmailAndPassword(auth, email.trim(), password);
+      if (account.uid !== ADMIN_UID) {
+        await sdk.signOut(auth);
+        setError("Bu hesap yönetici yetkisine sahip değil.");
+      }
+    } catch {
+      setError("Giriş başarısız. E-posta adresinizi ve parolanızı kontrol edin.");
+    } finally {
+      setPassword("");
+      setBusy(false);
+    }
+  };
+
+  const logout = async () => {
+    setError("");
+    try {
+      await client.sdk.signOut(client.auth);
+      onExit();
+    } catch {
+      setError("Oturum kapatılamadı. Lütfen tekrar deneyin.");
+    }
+  };
+
+  return (
+    <div>
+      <div style={{ padding: "10px 20px" }}>
+        <button type="button" onClick={user ? logout : onExit}>⬅ TÜDİTAM’a Dön</button>
+      </div>
+      {error && <p role="alert">{error}</p>}
+      {user?.uid === ADMIN_UID ? (
+        <AdminPanel onLogout={logout} />
+      ) : (
+        <form onSubmit={login} style={{ maxWidth: 360, margin: "40px auto", display: "grid", gap: 12 }}>
+          <h1>Yönetici Girişi</h1>
+          <label>E-posta <input type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+          <label>Parola <input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+          <button type="submit" disabled={!ready || busy}>Giriş Yap</button>
+        </form>
+      )}
+    </div>
+  );
+}
+
 export default function App() {
   const [currentLang, setCurrentLang] = useState("TR");
   const [initialRoute] = useState(getViewFromLocation);
@@ -182,14 +267,7 @@ export default function App() {
       )}
 
       {activeView === "login" && (
-        <div>
-          <div style={{ padding: "10px 20px" }}>
-            <button onClick={() => navigate("dashboard")} style={{ background: "#ffd700", color: "#000", border: "none", padding: "8px 16px", borderRadius: "6px", fontWeight: "bold", cursor: "pointer" }}>
-              ⬅ TÜDİTAM’a Dön
-            </button>
-          </div>
-          <AdminPanel currentLang={currentLang} onLogout={() => navigate("dashboard")} />
-        </div>
+        <AdminAccess onExit={() => navigate("dashboard", null, { replace: true })} />
       )}
     </div>
   );
