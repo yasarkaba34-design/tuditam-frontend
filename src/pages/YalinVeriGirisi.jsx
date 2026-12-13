@@ -40,6 +40,28 @@ export default function YalinVeriGirisi({ onGoHome }) {
     setGalleryImages(galleryImages.filter((_, i) => i !== index));
   };
 
+  const mode = new URLSearchParams(window.location.search).get("katki");
+  if (mode === "makale" || mode === "elestiri") {
+    const label = mode === "makale" ? "Makale" : "Görüş ve eleştiri";
+    const draft = [label, title.trim(), researcherName.trim(), description.trim()].join("\n\n");
+    return <section style={{maxWidth:680,margin:"auto",padding:"28px 5%",color:"white",lineHeight:1.6}}>
+      <a style={{color:"#ffe297"}} href="/arsiv?dosya=gorus">← Görüş ve Düşünceler</a>
+      <h1>Açık Veri · {label} taslağı</h1>
+      <p>Bu sayfa yalnızca taslak hazırlamanızı sağlar. Metin TÜDİTAM’a iletilmez. Ayrılmadan önce dosyanızı indirin.</p>
+      <form style={{display:"grid",gap:14}} onSubmit={e=>{
+        e.preventDefault();
+        const url=URL.createObjectURL(new Blob([draft],{type:"text/plain;charset=utf-8"}));
+        const a=document.createElement("a"); a.href=url; a.download=mode+".txt"; a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),3000);
+      }}>
+      <label>Yazar adı<input style={{display:"block",width:"100%",padding:10,boxSizing:"border-box"}} required value={researcherName} onChange={e=>setResearcherName(e.target.value)}/></label>
+      <label>{mode==="makale"?"Makale başlığı":"İlgili yazının başlığı"}<input required style={{display:"block",width:"100%",padding:10,boxSizing:"border-box"}} value={title} onChange={e=>setTitle(e.target.value)}/></label>
+      <label>Metin ve kaynaklar<textarea required rows={12} style={{display:"block",width:"100%",padding:10,boxSizing:"border-box"}} value={description} onChange={e=>setDescription(e.target.value)}/></label>
+      <button style={{background:"#ffe297",color:"#102137",padding:13,cursor:"pointer"}}>Taslağı indir (.txt)</button>
+      </form>
+    </section>;
+  }
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
