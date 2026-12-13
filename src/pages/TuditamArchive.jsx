@@ -34,6 +34,8 @@ export default function TuditamArchive({ onClose = () => { window.location.assig
     ...localRecords.map((item, index) => toArchiveItem(item, index, true)),
   ];
 
+  const section = new URLSearchParams(window.location.search).get("dosya");
+  if (section==="gorus" || section==="tas") return <Gorus tas={section==="tas"}/>;
   if (new URLSearchParams(window.location.search).get("dosya") === "luviler") return <LuviDosyasi />;
   return (
     <main style={{ minHeight: "100vh", padding: "16px", color: "#fff", background: "#030712" }}>
@@ -45,6 +47,7 @@ export default function TuditamArchive({ onClose = () => { window.location.assig
         >
           ← Ana sayfaya dön
         </button>
+        <a style={{display:"block",padding:16,color:"#fff",background:"#12565d"}} href="/arsiv?dosya=gorus">Görüş ve Düşünceler →</a>
         <a href="/arsiv?dosya=luviler" style={{display:"block",padding:"16px",background:"#162337",color:"#ffdf89",marginBottom:16}}>Tartışma dosyası · Luviler gerçekten kimdi? →</a>
         <ArchivePanel archive={archive} onClose={onClose} />
       </div>
@@ -55,7 +58,7 @@ export default function TuditamArchive({ onClose = () => { window.location.assig
 function LuviDosyasi() {
   return <main style={{background:"#faf7ef",color:"#182c37",minHeight:"100vh",padding:"30px 5%",overflow:"auto"}}>
   <article style={{maxWidth:760,margin:"auto",font:"19px/1.65 Georgia, serif",overflowWrap:"anywhere"}}>
-  <a style={{color:"#855018"}} href="/arsiv">← TÜDİTAM Araştırma Arşivi</a>
+  <a style={{color:"#855018"}} href="/arsiv">← TÜDİTAM Araştırma Arşivi</a> · <a style={{color:"#855018"}} href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>
   <p style={{font:"bold 14px system-ui",letterSpacing:1,color:"#825029"}}>YKOS · TARTIŞMA DOSYASI · 13 ARALIK 2026</p>
   <h1 style={{fontSize:"clamp(34px,6vw,58px)",lineHeight:1.1}}>Luviler gerçekten kimdi?</h1>
   <h2>Anadolu tarihinin tartışmalı dil ve kültür katmanları</h2>
@@ -101,4 +104,48 @@ function LuviDosyasi() {
   <p><strong>Önce veri, sonra karşılaştırma, sonra analiz, sonuç en son.</strong></p>
   <p>Damga ne diyorsa o. Yazıt ne anlatıyorsa o.</p>
   </article></main>;
+}
+
+function Gorus({tas}) {
+  return <main className="tdg">
+    <style>{`
+    .tdg{height:100dvh;overflow:auto;background:#faf6ec;color:#183439;font:19px/1.65 Georgia,serif}
+    .tdg article{max-width:740px;margin:auto;padding:32px 6% 80px}
+    .tdg h1{font:700 clamp(34px,6vw,56px)/1.1 Georgia;margin:28px 0 12px;color:#16383b}
+    .tdg h2{font:700 25px/1.25 Georgia;color:#814123;margin:28px 0 12px}
+    .tdg p{margin:18px 0}.tdg a{color:#07595c;text-decoration:underline;text-underline-offset:4px}
+    .tdg nav{display:flex;flex-wrap:wrap;gap:15px;font:600 15px system-ui}
+    .tdg .row{display:block;padding:18px 0;border-top:1px solid #c4b497;font-weight:bold}
+    .tdg blockquote{border-left:3px solid #99512b;margin:30px 0;padding-left:20px;font-size:23px}
+    `}</style>
+    <article><nav><a href="/">TÜDİTAM</a><a href="/arsiv">Araştırma Arşivi</a>{tas && <a href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>}</nav>
+    {tas ? <>
+    <h1>Türkçenin Sıfır Noktası</h1><h2>Kumsaldaki Taşın Doğduğu Dağ</h2>
+    <p>Yaşar Kaba · Gazeteci-Yazar · 13 Aralık 2026</p>
+    <p>Bir dağ başında kayalardan kopan, yağmur sularıyla dere yatağına taşınan bir taş düşünün. Azgın sular onu kumlara sürte sürte sürüklemiş. Üstünden sel sularına kapılmış kütükler, kurnaz balıklar, yılanlar ve zaman geçip gitmiş.</p>
+    <p>Vardığı son kumsalda bütün tortularını bırakmış, gezintiye çıkan bir çiftin ilgisini çekecek kadar pürüzsüz bir cevher olmuş.</p>
+    <p>Yıllar önce “Gazeteci-Yazar” başlıklı makalemde bir gazetecinin yetişmesini, gelişmesini ve olgunlaşmasını anlatmak için bu benzetmeye başvurmuştum. Bugün aynı taşı elime alıp Türkçenin yolculuğunu düşünüyorum.</p>
+    <p>“Yaz” diyoruz. Bir ekle “yazı”, bir başkasıyla “yazıcı” oluyor. “Yazıcılarımızdan” dediğimizde çoğulu, kime ait olduğunu ve ayrılma hâlini aynı sözcükte anlatıyoruz. Türkçenin algoritmik yapısından söz ederken aklımda, bir çocuğun konuşurken kendiliğinden uyguladığı bu düzen de var.</p>
+    <p>Bu düzen hangi değişimlerden geçerek bugüne ulaştı? Bir dilin yapısına bakıp ona yaş biçemeyiz. Ama bugünkü biçimlerden geriye doğru giderek değişimin izlerini arayabiliriz.</p>
+    <p>Orhun Yazıtları’nda devlet yönetimini, ihaneti, bağımsızlığı, geçmişi ve geleceği anlatan bir Türkçeyle karşılaşıyoruz. Peki bu dil Orhun’a gelinceye kadar hangi yollardan geçti? Anadolu bu yolculuğun neresindeydi?</p>
+    <p>Anadolu’da bir köyde hâlâ söylenen bir sözün peşine düşelim. Eski metinlerde hangi anlamda kullanılmış? Türk dilinin 30 lehçesinde hangi biçimleri yaşamış? Tarihi ve yeri bilinen en eski kayıt bizi nereye götürüyor?</p>
+    <p>Yaşar Kaba Okuma Sistemi’nde (YKOS) “Türkçenin sıfır noktası” derken sorduğum soru budur. Kumsaldan geriye yürümek, dereleri, vadileri ve nihayetinde taşın koptuğu kayayı araştırmak istiyorum.</p>
+    <blockquote>Bir taşın bulunduğu kumsal, onun doğduğu dağ olmayabilir. Bir dilin yazıya geçirildiği coğrafya da onun doğduğu coğrafya olmayabilir.</blockquote>
+    <a href="/open-data?katki=elestiri">Görüş ve eleştiri taslağı hazırla</a>
+    </> : <>
+    <h1>Görüş ve Düşünceler</h1>
+    <blockquote>Bilim, soruların özgürce sorulduğu yerde gelişir.</blockquote>
+    <p>TÜDİTAM olarak dil, tarih, arkeoloji, kültür ve uygarlık alanlarında çalışan akademisyenlere, yazarlara, araştırmacılara ve bu konulara ilgi duyan herkese sayfalarımızı açıyoruz.</p>
+    <p>Görüşlerimize katılanlar kadar karşı çıkanların da düşüncelerini önemsiyoruz. Eleştirilere, alternatif tezlere ve bilimsel tartışmalara yer veriyoruz.</p>
+    <h2>Tüm makaleler</h2>
+    <a className="row" href="/arsiv?dosya=tas">Türkçenin Sıfır Noktası — Kumsaldaki Taşın Doğduğu Dağ<br/><small>Yaşar Kaba · Gazeteci-Yazar</small></a>
+    <a className="row" href="/arsiv?dosya=luviler">Luviler Gerçekten Kimdi?<br/><small>TÜDİTAM · Tartışma dosyası</small></a>
+    <h2>Yayın ilkelerimiz</h2>
+    <p>Yayın ilkelerimize, hukuka ve kişilik haklarına uygun olarak tarafımıza ulaşan tüm makaleleri yayımlamayı amaçlıyoruz. Yayımlanan makalelerde ifade edilen görüşler yazarlarına aittir.</p>
+    <h2>Açık Veri Girişi</h2>
+    <p>Yazınızı hazırlayıp cihazınıza indirebilirsiniz. Taslaklar henüz TÜDİTAM’a iletilmiyor.</p>
+    <nav><a href="/open-data?katki=makale">Makale taslağı hazırla</a><a href="/open-data?katki=elestiri">Görüş ve eleştiriler</a></nav>
+    <blockquote>Bizimle aynı düşünmek zorunda değilsiniz. Yeter ki düşüncelerinizi bizimle paylaşın.</blockquote>
+    </>}
+    </article></main>;
 }
