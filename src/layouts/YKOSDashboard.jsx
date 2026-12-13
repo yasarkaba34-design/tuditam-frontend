@@ -500,6 +500,7 @@ export default function YKOSDashboard({
           <button onClick={onNavigateAcikVeri} style={{ flex: 1, minWidth: "190px", background: "linear-gradient(135deg, #00ff7f, #008000)", color: "#000", border: "none", padding: "12px", borderRadius: "8px", fontWeight: "900", fontSize: "0.85rem", cursor: "pointer" }}>
             🌐 {t.openDataBtn || "AÇIK VERİ PORTALINA GİT"}
           </button>
+          <a href="/arsiv?dosya=gorus" style={{flex:1,minWidth:190,background:"#ffdf98",color:"#102337",padding:12,borderRadius:8,fontWeight:900,textAlign:"center",fontSize:"0.85rem"}}>GÖRÜŞ VE DÜŞÜNCELER</a>
           <button onClick={onNavigateArchive} style={{ flex: 1, minWidth: "160px", background: "linear-gradient(135deg, #38bdf8, #0284c7)", color: "#000", border: "none", padding: "12px", borderRadius: "8px", fontWeight: "900", fontSize: "0.85rem", cursor: "pointer" }}>
             📁 ARŞİV
           </button>
