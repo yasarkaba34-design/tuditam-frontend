@@ -112,13 +112,14 @@ export default function YalinVeriGirisi({ onGoHome }) {
           🌐 AÇIK VERİ & KONUK BULGU GİRİŞİ
         </h2>
         <p style={{ color: "#94a3b8", fontSize: "0.8rem", margin: 0 }}>
-          Gönderilen bulgular TÜDİTAM Bilim Kurulu onayından sonra canlı arşive aktarılacaktır.
+          Kayıtlar yalnızca bu tarayıcıda saklanır. TÜDİTAM’a iletilmez.
+          <br/><a style={{color:"#ffd700"}} href="/open-data?katki=makale">Makale taslağı</a> · <a style={{color:"#ffd700"}} href="/open-data?katki=elestiri">Görüş ve eleştiri taslağı</a>
         </p>
       </div>
 
       {isSuccess && (
         <div style={{ background: "rgba(34, 197, 94, 0.15)", border: "1px solid #22c55e", color: "#22c55e", padding: "12px", borderRadius: "6px", marginBottom: "14px", fontSize: "0.85rem", textAlign: "center" }}>
-          ✓ Bulgularınız ve fotoğraflarınız başarıyla yüklendi! Yönetici onay havuzuna iletildi.
+          ✓ Bulgularınız bu tarayıcıya kaydedildi.
         </div>
       )}
 
@@ -190,7 +191,7 @@ export default function YalinVeriGirisi({ onGoHome }) {
         </div>
 
         <button type="submit" style={{ background: "linear-gradient(135deg, #ffd700, #b8860b)", color: "#000", border: "none", padding: "12px", borderRadius: "6px", fontWeight: "900", fontSize: "0.95rem", cursor: "pointer", marginTop: "4px" }}>
-          BULGUYU TÜDİTAM KURUL ONAYINA GÖNDER
+          BULGUYU BU TARAYICIYA KAYDET
         </button>
       </form>
     </div>
