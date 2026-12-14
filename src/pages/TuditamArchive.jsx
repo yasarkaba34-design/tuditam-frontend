@@ -35,6 +35,7 @@ export default function TuditamArchive({ onClose = () => { window.location.assig
   ];
 
   const section = new URLSearchParams(window.location.search).get("dosya");
+  if (section==="ben-sen-o") return <Gorus zamir />;
   if (section==="gorus" || section==="tas") return <Gorus tas={section==="tas"}/>;
   if (new URLSearchParams(window.location.search).get("dosya") === "luviler") return <LuviDosyasi />;
   return (
@@ -106,7 +107,7 @@ function LuviDosyasi() {
   </article></main>;
 }
 
-function Gorus({tas}) {
+function Gorus({tas,zamir}) {
   return <main className="tdg">
     <style>{`
     .tdg{height:100dvh;overflow:auto;background:#faf6ec;color:#183439;font:19px/1.65 Georgia,serif}
@@ -118,8 +119,49 @@ function Gorus({tas}) {
     .tdg .row{display:block;padding:18px 0;border-top:1px solid #c4b497;font-weight:bold}
     .tdg blockquote{border-left:3px solid #99512b;margin:30px 0;padding-left:20px;font-size:23px}
     `}</style>
-    <article><nav><a href="/">TÜDİTAM</a><a href="/arsiv">Araştırma Arşivi</a>{tas && <a href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>}</nav>
-    {tas ? <>
+    <article><nav><a href="/">TÜDİTAM</a><a href="/arsiv">Araştırma Arşivi</a>{(tas || zamir) && <a href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>}</nav>
+    {zamir ? <><p><strong>TÜDİTAM · Türkçenin Sıfır Noktası / Araştırma dosyası</strong><br/>14 Aralık 2026 · Açık inceleme · Sürüm 1</p>
+<h1>BEN – SEN – O</h1>
+<h2>Bir sözcük ne zaman bir kişinin yerini tutar?</h2>
+<p>“O at yoruldu.” Bir de şöyle söyleyelim. “O yoruldu.” İlk cümlede hangi attan söz ettiğimizi gösteriyoruz. İkincisinde, daha önce sözünü ettiğimiz bir insanı da bir atı da tek sözcükle anabiliyoruz. İki cümlede de aynı sesi duyuyoruz. Peki bir yazıtta bu sesi bulduğumuzda hangi işleve tanıklık etmiş oluyoruz?</p>
+<p>Türk dilinin 30 lehçesini karşılaştırırken karşımıza çıkan en önemli sorulardan biri bu. Bir biçimin ne zaman yazıya geçtiğini, hangi anlamda ve hangi görevde kullanıldığını ayrı ayrı izliyoruz.</p>
+<p style={{padding:16,background:"#e4eee9"}}><strong>Okuma anahtarı</strong><br/>✓ Sayfa kontrol edildi — Belirtilen ifade, ilgili yayının erişilebilen sayfa metninde görüldü. Bu işaret, yazarın yorumunu veya ilk kullanım tarihini doğrulamaz.<br/>○ Açık — Özgün belge, sayfa, okuma ya da tarih için inceleme sürüyor. Her iki gruba da karşı görüş sunulabilir.</p>
+<h2>Kazım Mirşan’ın dikkat çektiği ayrım</h2>
+<p><strong>✓ Sayfa kontrol edildi · Proto-Türkçe Yazıtlar, s. 48, XVIII.</strong> Mirşan, 732 tarihli Kül Tigin yazıtını ele alırken MEN biçimini anıyor. “OL AT ANTA ÖLTİ” ve “OL ÖDKE” örneklerini veriyor. Burada OL’un kişi zamiri niteliğinin henüz açık olmadığı görüşünü aktarıyor.</p>
+<p><strong>✓ Sayfa kontrol edildi · Sözlük Denemeleri, s. 79.</strong> Mirşan, “OL ÖDKE” ifadesini “o çağda (zamanda)” biçiminde açıklıyor. Aynı araştırmacının ikinci açıklaması ilk örneği anlamamıza yardım ediyor. İki yayın aynı ifadeyi aktardığı için onu bir kez sayıyoruz.</p>
+<p><strong>YKOS değerlendirmesi.</strong> İlk örnekte OL, AT ile birlikte bir hayvanı, ikinci örnekte ÖD ile birlikte bir zamanı belirtiyor. İki kullanım da değerli. Bu örneklerden hareketle aynı çağda bağımsız üçüncü kişi kullanımının bulunup bulunmadığına karar veremeyiz. Bunun için OL’un tek başına bir varlığa gönderme yaptığı cümleleri de aramalıyız.</p>
+<p><strong>✓ Metin görüldü · ○ Bağlantı açık.</strong> Mirşan aynı sayfanın XIX. maddesinde OLQUN biçimini OL ile ilişkilendiriyor. YKOS açısından ilk soru, önerilen okumanın işaret dizisinden nasıl elde edildiği. Yazıtın görüntüsü, yönü, sözcük sınırları ve benzer bağlamlardaki tekrarlar karşılaştırılmadan bu öneriye en eski tanıklık tarihi vermiyoruz.</p>
+<h2>MEN ile BEN arasında bir tarih çizilebilir mi?</h2>
+<p><strong>✓ Sayfa kontrol edildi · s. 48, XXI.</strong> Mirşan, Mevlânâ’ya atfettiği MEN ile Sultan Veled’e atfettiği “Türkçe bilseydüm ben eydeydüm size” dizesindeki BEN’i karşılaştırıyor. Geçiş için 1273 yılını öneriyor.</p>
+<p><strong>○ Açık.</strong> Bir babanın ve oğlunun kullandığı iki biçim, aynı dönemde iki söyleyişin bir arada yaşayabilmesi ihtimalini de gündeme getiriyor. Bölge, eserin dili, nüshanın tarihi ve kopyayı yazanın tercihleri ayrı ayrı incelenmeli. 1273’ü bütün Türk dili için ortak değişim tarihi olarak almadık.</p>
+<p>Bu önerinin önemli bir sınaması Tonyukuk I, batı yüzü 1. satırdaki “ben özüm” okumasıdır. Bu okuma özgün işaretler üzerinden doğrulanırsa BEN’in 13. yüzyıldan çok önceki bir örneğiyle karşılaşırız. Kül Tigin güney 8’deki SEN içinse sözün yüklemle ilişkisi incelenmeli. Her iki satır da bu sürümde edisyon kontrolüne açık.</p>
+<h2>Türk Dili · 30 lehçede üç tekil kişi</h2>
+<p>Her satırda tek bir karşılaştırma biçimi seçildi. Latin harflerine aktarım sadeleştirildi. Aynı lehçedeki öteki söyleyişler, ağızlar ve çekimli biçimler bu sayımın dışında. ○ işareti, üç biçimin de ilgili gramer veya sözlük sayfası üzerinden denetim beklediğini bildirir.</p>
+<div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",fontSize:16,color:"#17383b",textAlign:"left"}}><caption>YKOS ön tablosu · 90 biçim kaydı</caption><thead><tr>{["Lehçe","BEN","SEN","O","Durum"].map(t=><th key={t} style={{padding:7,background:"#153c42",color:"white"}}>{t}</th>)}</tr></thead><tbody>{[["Türkiye","ben","sen","o"],["Azerbaycan","mən","sən","o"],["Türkmen","men","sen","ol"],["Gagavuz","bän","sän","o"],["Kazak","men","sen","ol"],["Kırgız","men","sen","al"],["Özbek","men","sen","u"],["Yeni Uygur","men","sen","u"],["Karakalpak","men","sen","ol"],["Nogay","men","sen","ol"],["Kumuk","men","sen","ol"],["Karaçay-Balkar","men","sen","ol"],["Kırım Tatar","men","sen","o"],["Kazan Tatar","min","sin","ul"],["Başkurt","min","hin","ul"],["Karay (Trakay)","men","sen","ol"],["Çuvaş","epĕ","esĕ","văl"],["Saha","min","en","kini"],["Dolgan","min","en","kini"],["Tuva","men","sen","ol"],["Tofa","men","sen","ol"],["Hakas","min","sin","ol"],["Şor","men","sen","ol"],["Altay (Güney)","men","sen","ol"],["Salar","men","sen","u"],["Sarı Uygur (Batı)","men","sen","ol"],["Halaç","män","sän","u"],["Kaşkay","män","sän","o"],["Horasan","män","sän","o"],["Kırımçak","men","sen","o"]].map((r,i)=><tr key={r[0]} style={{background:i%2?"#e7eee9":"#fffaf0"}}>{r.map((x,j)=><td key={j} style={{padding:7}}>{x}</td>)}<td>○ Açık</td></tr>)}</tbody></table></div>
+<h2>Tabloda ne görüyoruz?</h2>
+<p>Bu yazımlarla 30 satırın 18’inde <b>men</b>, 19’unda <b>sen</b>, 13’ünde <b>ol</b> var. Üçünü birlikte taşıyan satır sayısı <b>12</b>. Sayarken mən, män ve min biçimlerini men ile birleştirmedik. Sayılar yalnızca bu tablodaki tercihleri gösteriyor. Konuşur sayısını, dilin yaşını veya bir köken olasılığını ölçmüyor.</p>
+<p>Kazak ve Kırgız satırlarında ilk iki biçim aynıyken üçüncü biçim ol ve al olarak ayrılıyor. Kazan Tatar ve Başkurt satırlarında ise min ile ul ortak, ikinci kişi sin ve hin. Böyle bir farkı açıklamak için aynı ses ilişkisinin zamir dışındaki sözcüklerde de düzenli olarak görülüp görülmediğini araştırmak gerekir.</p>
+<h2>Bir de çekimlere bakalım</h2>
+<p>Türkiye Türkçesinde ben, beni, bana, benim biçimlerini sen, seni, sana, senin ile yan yana getirelim. Yönelme biçiminde her iki dizide de ünlü değişiyor. Üçüncü kişide o, onu, ona, onun dizisinde n ortaya çıkıyor. Yalnızca yalın biçime dayalı karşılaştırma bu ilişkileri görünmez kılar. Bir sonraki sınama, aynı çekim dizilerini tarihli metinlerde izlemek.</p>
+<h2>Beş antik dilde karşılaştırma</h2>
+<p><strong>○ Bütün satırlar açık.</strong> Aşağıdaki dönemler genel dil evreleridir. Tek tek sözcüklerin ilk görüldüğü tarih henüz belirlenmedi. Parantezlerdeki eserler sayfa denetimi için seçildi.</p>
+<ul>
+<li><b>Sümerce</b> · Güney Mezopotamya, MÖ 3–2. binyıl. ĝe₂₆-e / za-e / a-ne. Üçüncü kişide insan sınıfı dikkate alınmalı. (Bram Jagersma, A Descriptive Grammar of Sumerian, 2010.)</li>
+<li><b>Eski Babil Akadcası</b> · Mezopotamya, MÖ 20–16. yüzyıllar. anāku / atta, atti / šū, šī. İkinci ve üçüncü kişide eril ve dişil biçimler ayrı kaydedilmeli. (John Huehnergard, A Grammar of Akkadian, 2011.)</li>
+<li><b>Hititçe</b> · Orta Anadolu, MÖ 17–13. yüzyıllar. ūk / zīk / apāš. Son biçimin işaret ve gönderim görevleri cümle içinde ayrılmalı. (Hoffner ve Melchert, A Grammar of the Hittite Language, I, 2008.)</li>
+<li><b>Hurrice</b> · Kuzey Mezopotamya, MÖ 2. binyıl. ište / fe. Ön tabloda üçüncü kişi için yazılan manni’nin işlevi belirsiz. Doğrudan “o” karşılığı olarak kullanmıyoruz. (Ilse Wegner, Hurritisch, 2000.)</li>
+<li><b>Attika Yunancası</b> · MÖ 5–4. yüzyıllar. ἐγώ / σύ. ἐκεῖνος, ἐκείνη, ἐκεῖνο uzak işaret biçimleridir. Türkçedeki tek bir O satırına indirgenmeleri anlam farklarını örter. (H. W. Smyth, A Greek Grammar for Colleges, 1920.)</li>
+</ul>
+<h2>Kaynak ve tanıklık sınırı</h2>
+<p>Türk dili için inceleme listesinde Johanson ve Csató’nun The Turkic Languages (1998), Ercilasun’un editörlüğündeki Türk Lehçeleri Grameri (2007), Языки народов СССР, II (1966) ve Erdal’ın A Grammar of Old Turkic (2004) eserleri bulunuyor. İlgili sayfalar ve baskılar henüz karşılaştırılmadı. Mirşan için verilen sayfalar incelenen nüshaların basılı numaralarıdır.</p>
+<p>Çalışma tablosundaki 113 kayıt, 90 çağdaş biçim, 4 Eski Türkçe biçim ve 19 antik dil kaydından oluşuyor. Varyantlar ayrı sayıldı. Bir kaydın tabloda yer alması onun en eski örnek olarak doğrulandığı anlamına gelmiyor.</p>
+<h2>YKOS Bağımsız Okuma İlkesi</h2>
+    <blockquote>Her araştırmacının tekniği YKOS için önemlidir. Çünkü YKOS kendi okumasını yapar. Her ipucu çözüme götürebilir.<br/><small>Yaşar Kaba · YKOS Kurucusu</small></blockquote>
+<h2>Karşı görüşe açık iki soru</h2>
+<p>OL’un bir adı nitelemeden tek başına bir kişiye gönderme yaptığı en erken tarihli cümle hangisi? MEN ile BEN aynı dönemde, aynı coğrafyada, hatta aynı metinde yan yana görülüyor mu?</p>
+<p>Katkılarda eserin adı, baskısı, sayfası, yazıtın yüzü ve satırı, özgün biçim, önerilen okuma ve gerekçesi birlikte verildiğinde farklı okumaları aynı belge üzerinden tartışabiliriz.</p>
+<p><a href="/open-data?katki=elestiri">Görüş ve eleştiri taslağı hazırla</a> · Taslağı cihazınıza indirebilirsiniz. Bu form yazıyı merkeze iletmiyor.</p>
+<a href="/arsiv?dosya=gorus">Tüm makaleler</a></> : tas ? <>
     <h1>Türkçenin Sıfır Noktası</h1><h2>Kumsaldaki Taşın Doğduğu Dağ</h2>
     <p>Yaşar Kaba · Gazeteci-Yazar · 13 Aralık 2026</p>
     <p>Bir dağ başında kayalardan kopan, yağmur sularıyla dere yatağına taşınan bir taş düşünün. Azgın sular onu kumlara sürte sürte sürüklemiş. Üstünden sel sularına kapılmış kütükler, kurnaz balıklar, yılanlar ve zaman geçip gitmiş.</p>
@@ -138,9 +180,11 @@ function Gorus({tas}) {
     <p>TÜDİTAM olarak dil, tarih, arkeoloji, kültür ve uygarlık alanlarında çalışan akademisyenlere, yazarlara, araştırmacılara ve bu konulara ilgi duyan herkese sayfalarımızı açıyoruz.</p>
     <p>Görüşlerimize katılanlar kadar karşı çıkanların da düşüncelerini önemsiyoruz. Eleştirilere, alternatif tezlere ve bilimsel tartışmalara yer veriyoruz.</p>
     <h2>Tüm makaleler</h2>
+<a className="row" href="/arsiv?dosya=ben-sen-o">BEN – SEN – O · Türk dilinin 30 lehçesinde kişi zamirleri<br/><small>14 Aralık 2026 · Beş antik dille karşılaştırma · Görüşe açık</small></a>
     <a className="row" href="/arsiv?dosya=tas">Türkçenin Sıfır Noktası — Kumsaldaki Taşın Doğduğu Dağ<br/><small>Yaşar Kaba · Gazeteci-Yazar</small></a>
     <a className="row" href="/arsiv?dosya=luviler">Luviler Gerçekten Kimdi?<br/><small>TÜDİTAM · Tartışma dosyası</small></a>
-    <h2>Yayın ilkelerimiz</h2>
+    <h2>YKOS Bağımsız Okuma İlkesi</h2>
+    <blockquote>Her araştırmacının tekniği YKOS için önemlidir. Çünkü YKOS kendi okumasını yapar. Her ipucu çözüme götürebilir.<br/><small>Yaşar Kaba · YKOS Kurucusu</small></blockquote><h2>Yayın ilkelerimiz</h2>
     <p>Yayın ilkelerimize, hukuka ve kişilik haklarına uygun olarak tarafımıza ulaşan tüm makaleleri yayımlamayı amaçlıyoruz. Yayımlanan makalelerde ifade edilen görüşler yazarlarına aittir.</p>
     <h2>Açık Veri Girişi</h2>
     <p>Yazınızı hazırlayıp cihazınıza indirebilirsiniz. Taslaklar henüz TÜDİTAM’a iletilmiyor.</p>
