@@ -35,6 +35,7 @@ export default function TuditamArchive({ onClose = () => { window.location.assig
   ];
 
   const section = new URLSearchParams(window.location.search).get("dosya");
+  if (section==="ana-anne") return <Gorus ana />;
   if (section==="ben-sen-o") return <Gorus zamir />;
   if (section==="gorus" || section==="tas") return <Gorus tas={section==="tas"}/>;
   if (new URLSearchParams(window.location.search).get("dosya") === "luviler") return <LuviDosyasi />;
@@ -107,7 +108,7 @@ function LuviDosyasi() {
   </article></main>;
 }
 
-function Gorus({tas,zamir}) {
+function Gorus({tas,zamir,ana}) {
   return <main className="tdg">
     <style>{`
     .tdg{height:100dvh;overflow:auto;background:#faf6ec;color:#183439;font:19px/1.65 Georgia,serif}
@@ -119,8 +120,28 @@ function Gorus({tas,zamir}) {
     .tdg .row{display:block;padding:18px 0;border-top:1px solid #c4b497;font-weight:bold}
     .tdg blockquote{border-left:3px solid #99512b;margin:30px 0;padding-left:20px;font-size:23px}
     `}</style>
-    <article><nav><a href="/">TÜDİTAM</a><a href="/arsiv">Araştırma Arşivi</a>{(tas || zamir) && <a href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>}</nav>
-    {zamir ? <><p><strong>TÜDİTAM · Türkçenin Sıfır Noktası / Araştırma dosyası</strong><br/>14 Aralık 2026 · Açık inceleme · Sürüm 1</p>
+    <article><nav><a href="/">TÜDİTAM</a><a href="/arsiv">Araştırma Arşivi</a>{(tas || zamir || ana) && <a href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>}</nav>
+    {ana ? <><p><strong>TÜDİTAM · Türkçenin Sıfır Noktası</strong><br/>14 Aralık 2026 · Karşılaştırma ve tartışma</p>
+<h1>ANA – ANNE</h1><h2>Evde annemize nasıl sesleniyoruz?</h2>
+<p>Bir çocuğun kapıdan girer girmez “Anne!” diye seslendiğini düşünün. Aynı çocuk okulda “Annem bugün çalışıyor” diyor. Birinde annesine sesleniyor, ötekinde onu bir başkasına anlatıyor. Sizin evinizde bu iki durumda da aynı sözcük mü kullanılırdı?</p>
+<p>Türk dilinin farklı lehçelerinden anne adlarını bir araya getiren bir görsel, bu soruyu araştırmak için elimize 21 örnek verdi. Bir sütunda tek bir söz var, başka birinde üç. Bu çeşitliliğin ne kadarı bölgeye, ne kadarı kuşağa, ne kadarı kimin kime seslendiğine bağlı?</p>
+<h2>Görseldeki 21 kayıt</h2>
+<p><strong>✓ Görselden sayıldı.</strong> Kiril ve Latin yazımlarını aynı hücrede bir kez sayınca 21 kaydın 11’inde tam olarak <em>ana</em> biçimi yer alıyor. <em>Anay</em>, <em>ona</em> ve <em>anne</em> bu sayıya dahil edilmedi. Bu sayı yalnızca görselin içeriğini anlatıyor.</p>
+<p><strong>○ Anlam denetimi açık.</strong> Her satırda yerel kullanım ve sözlük kaynağı araştırılacak. Ok işareti görseldeki iki yazımı birbirine bağlıyor. Tarihsel ses değişimi anlamına gelmiyor.</p>
+<table style={{width:"100%",borderCollapse:"collapse",fontSize:16,textAlign:"left",color:"#17383b"}}><caption>Türk Dili · Görselden aktarılan ön veriler</caption><thead><tr><th scope="col">Lehçe</th><th scope="col">Görseldeki biçimler</th></tr></thead><tbody>{[["Türkiye","anne, ana"],["Gagavuz","ana"],["Azerbaycan","ana, cici"],["Kırım Tatar","ana, anniy"],["Türkmen","eje, ene"],["Özbek","ona, oyi"],["Uygur","ana, apa"],["Tatar","ana, äni"],["Başkurt","äsäy, inäy"],["Kumuk","abay, ana, anay"],["Karaçay-Balkar","ана → ana"],["Nogay","ана → ana"],["Kazak","ana, apa, şeşe"],["Karakalpak","ana, apa"],["Kırgız","эне, апа → ene, apa"],["Altay","эне → ene"],["Hakas","ине, iҷе → ine, ice"],["Şor","иче, эне → içe, ene"],["Tuva","ийе, ава → iye, ava"],["Saha","ийэ → iye"],["Çuvaş","анне → anne"]].map(([name,words],i)=><tr key={name} style={{background:i%2?"#e7eee9":"#fffaf0"}}><th scope="row" style={{padding:8}}>{name}</th><td style={{padding:8}}>{words}</td></tr>)}</tbody></table>
+<p><small>Kaynak, TÜDİTAM’a iletilen karşılaştırma görselidir. Derleyeni ve ilk yayın tarihi doğrulanamadı. Başlıkları Türkçeleştirdik. Özellikle Kırım Tatar ve Hakas satırlarındaki yazımlar için daha net bir nüsha gerekiyor. Önceki 30 lehçelik çalışmanın kapsamı daha geniştir.</small></p>
+<h2>Apa kime söyleniyor?</h2>
+<p>Uygur, Kazak, Karakalpak ve Kırgız satırlarında <em>apa</em> var. Bir derleme sırasında yalnızca “Apa ne demek?” diye sorarsak aile içindeki ayrımları kaçırabiliriz. Bir çocuğun annesine, ablasına ve ailedeki yaşlı bir kadına hangi sözlerle seslendiğini ayrı ayrı sormak gerekir. Azerbaycan satırındaki <em>cici</em> için de yer ve cümle bilgisine ihtiyaç var.</p>
+<p>Türkiye ve Çuvaş satırlarında Latin harfleriyle <em>anne</em> yazıyor. Aynı yazımdan yola çıkarak iki bölgede sözcüğün aynı tarihte ve aynı yolla geliştiğini söyleyemeyiz. Ses kayıtları, eski sözlükler ve tarihli metinler bu soruyu sınamamıza yardım edebilir.</p>
+<h2>Orhun’da karşımıza çıkan başka bir söz</h2>
+<p><strong>○ Metin denetimi açık · Kül Tigin, doğu yüzü 31. satır, MS 732, Moğolistan.</strong> “Umay teg ögüm katun” okumasındaki <em>ögüm</em>, “annem” anlamıyla araştırmaya ayrı bir biçim kazandırıyor. Ög sözcüğüne birinci tekil kişi iyelik eki geldiğinde, konuşan kişi annesiyle ilişkisini de anlatıyor. Böylece <a href="/arsiv?dosya=ben-sen-o">BEN – SEN – O</a> dosyasında sorduğumuz kişi bildirme sorusu burada yeniden karşımıza çıkıyor.</p>
+<p>Bu yazıtın tarihi <em>ana</em> veya <em>anne</em> için ilk tanıklık olarak kullanılamaz. <em>Ög</em> ile <em>ana</em> hangi metinlerde aynı çağda geçiyor? Birinin kullanımı sürerken diğerinin hangi bölgelerde yaygınlaştığını izleyebilir miyiz?</p>
+<h2>Kaynaklar ve açık sorular</h2>
+<p>Karşılaştırma için Talat Tekin’in <em>Orhon Yazıtları</em> neşrinde Kül Tigin D 31, Kâşgarlı Mahmud’un <em>Dîvânu Lugâti’t-Türk</em> dizininde ana ve ög ile TDK’nin <em>Derleme Sözlüğü</em>ndeki yer bilgileri incelenecek. Bu sürümde baskı ve sayfa denetimi tamamlanmadı.</p>
+<blockquote>Çocukken annenize nasıl seslenirdiniz? Bir başkasına ondan söz ederken hangi kelimeyi kullanırdınız?</blockquote>
+<p>İki örnek cümleye yöreyi, yaklaşık yılı ve sözü hangi kuşaktan duyduğunuzu ekleyin. Tablodaki bir biçime itiraz ediyorsanız kendi söyleyişinizi ve varsa sözlük sayfasını belirtin. Kişisel hatıraları ve yazılı belgeleri ayrı değerlendireceğiz.</p>
+<p><a href="/open-data?katki=elestiri">Görüş taslağı hazırlayın</a> · Form taslağı cihazınıza indirir. Merkeze otomatik gönderim henüz açık değil.</p>
+<a href="/arsiv?dosya=gorus">Tüm makaleler</a></> : zamir ? <><p><strong>TÜDİTAM · Türkçenin Sıfır Noktası / Araştırma dosyası</strong><br/>14 Aralık 2026 · Açık inceleme · Sürüm 1</p>
 <h1>BEN – SEN – O</h1>
 <h2>Bir sözcük ne zaman bir kişinin yerini tutar?</h2>
 <p>“O at yoruldu.” Bir de şöyle söyleyelim. “O yoruldu.” İlk cümlede hangi attan söz ettiğimizi gösteriyoruz. İkincisinde, daha önce sözünü ettiğimiz bir insanı da bir atı da tek sözcükle anabiliyoruz. İki cümlede de aynı sesi duyuyoruz. Peki bir yazıtta bu sesi bulduğumuzda hangi işleve tanıklık etmiş oluyoruz?</p>
@@ -179,7 +200,7 @@ function Gorus({tas,zamir}) {
     <blockquote>Bilim, soruların özgürce sorulduğu yerde gelişir.</blockquote>
     <p>TÜDİTAM olarak dil, tarih, arkeoloji, kültür ve uygarlık alanlarında çalışan akademisyenlere, yazarlara, araştırmacılara ve bu konulara ilgi duyan herkese sayfalarımızı açıyoruz.</p>
     <p>Görüşlerimize katılanlar kadar karşı çıkanların da düşüncelerini önemsiyoruz. Eleştirilere, alternatif tezlere ve bilimsel tartışmalara yer veriyoruz.</p>
-    <h2>Tüm makaleler</h2>
+    <h2>Tüm makaleler</h2><a className="row" href="/arsiv?dosya=ana-anne">ANA – ANNE · Evde annemize nasıl sesleniyoruz?<br/><small>14 Aralık 2026 · 21 lehçe kaydı · Görüşe açık</small></a>
 <a className="row" href="/arsiv?dosya=ben-sen-o">BEN – SEN – O · Türk dilinin 30 lehçesinde kişi zamirleri<br/><small>14 Aralık 2026 · Beş antik dille karşılaştırma · Görüşe açık</small></a>
     <a className="row" href="/arsiv?dosya=tas">Türkçenin Sıfır Noktası — Kumsaldaki Taşın Doğduğu Dağ<br/><small>Yaşar Kaba · Gazeteci-Yazar</small></a>
     <a className="row" href="/arsiv?dosya=luviler">Luviler Gerçekten Kimdi?<br/><small>TÜDİTAM · Tartışma dosyası</small></a>
