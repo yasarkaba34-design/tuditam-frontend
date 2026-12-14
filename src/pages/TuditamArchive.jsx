@@ -162,6 +162,10 @@ function Gorus({tas,zamir,ana}) {
 <h2>Andlar ile Anadolu arasında üç sözcüklük bir sınama</h2>
 <p>Güney Keçuvasında <b>mama → mama-y → mama-y-ta</b> dizisini Türkçedeki <b>anne → anne-m → anne-m-i</b> dizisiyle yan yana getirelim. Son biçim iki örnekte de “annemi” diye çevrilebilir. Kısa çizgileri ek sınırlarını göstermek için biz koyduk.</p>
 <p>İki örnekte önce kimin annesinden söz edildiğini, sonra sözcüğün cümlede nesne olduğunu öğreniyoruz. Kökler ve ekler farklı olsa da sıralama benziyor. Bu gözlemi “ev” sözcüğüyle sınayabiliriz. Keçuvada <em>wasi-y-ta</em>, Türkçede <em>ev-im-i</em> örnekleri aynı sıranın akrabalık adları dışında da aranabileceğini gösteriyor.</p>
+<h2>Sondan eklemeli dillerde “annemi”</h2>
+<p><strong>○ Dilbilgisi örnekleri · Kaynak denetimi açık.</strong> Kısa çizgiler çözümlemeyi gösterir. Önce tekil adı, ardından birinci tekil kişi iyeliğini ve son olarak belirtili nesne görevini karşılaştıralım.</p>
+<ul><li>Türkçe · anne → anne-m → anne-m-i</li><li>Macarca · anya → anyá-m → anyá-m-at</li><li>Güney Keçuvası · mama → mama-y → mama-y-ta</li></ul>
+<p>Macarcadaki son bölümde bağlayıcı ünlü ile nesne eki -t birlikte gösterildi. Fince bu karşılaştırmaya başka bir soru ekliyor. <em>Äitini tuli</em> “Annem geldi”, <em>Näin äitini</em> “Annemi gördüm” demektir. İki cümlede de aynı biçim kullanılır. Dolayısıyla Türkçede görülen her ek için başka bir dilde ayrı bir ses aramak yanıltıcı olabilir.</p>
 <h2>Eklemeli dillerde aynı anlamın farklı yolları</h2>
 <div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",textAlign:"left",fontSize:16,color:"#17383b"}}><thead><tr><th scope="col" style={{background:"#153c42",color:"white",padding:7}}>Dil</th><th scope="col" style={{background:"#153c42",color:"white",padding:7}}>Anne</th><th scope="col" style={{background:"#153c42",color:"white",padding:7}}>Annem</th><th scope="col" style={{background:"#153c42",color:"white",padding:7}}>Anneyi¹</th></tr></thead><tbody>{[["Türkiye Türkçesi","anne","annem","anneyi"],["Fince","äiti","äitini","äidin"],["Macarca","anya","anyám","anyát"],["Tamilce","ammā","eṉ ammā","ammāvai"],["Japonca","haha","watashi no haha","haha o"],["Korece","eomeoni","nae eomeoni","eomeonireul"]].map((r,i)=><tr key={r[0]} style={{background:i%2?"#e7eee9":"#fffaf0"}}>{r.map((v,j)=><td key={j} style={{padding:8}}>{v}</td>)}</tr>)}</tbody></table></div>
 <p>¹ Son sütun, “Anneyi gördüm” gibi bir cümledeki nesneyi örnekliyor. Fince <em>äidin</em> olumlu, tamamlanmış bir görme olayında bütün nesne biçimidir. “Anneyi görmedim” derken <em>äitiä</em> kullanılır. Türkçede iki cümlede de “anneyi” deriz.</p>
@@ -205,6 +209,8 @@ function Gorus({tas,zamir,ana}) {
 <p>Kazak ve Kırgız satırlarında ilk iki biçim aynıyken üçüncü biçim ol ve al olarak ayrılıyor. Kazan Tatar ve Başkurt satırlarında ise min ile ul ortak, ikinci kişi sin ve hin. Böyle bir farkı açıklamak için aynı ses ilişkisinin zamir dışındaki sözcüklerde de düzenli olarak görülüp görülmediğini araştırmak gerekir.</p>
 <h2>Bir de çekimlere bakalım</h2>
 <p>Türkiye Türkçesinde ben, beni, bana, benim biçimlerini sen, seni, sana, senin ile yan yana getirelim. Yönelme biçiminde her iki dizide de ünlü değişiyor. Üçüncü kişide o, onu, ona, onun dizisinde n ortaya çıkıyor. Yalnızca yalın biçime dayalı karşılaştırma bu ilişkileri görünmez kılar. Bir sonraki sınama, aynı çekim dizilerini tarihli metinlerde izlemek.</p>
+<h2>Sondan eklemeli dillerde BEN ve SEN</h2>
+<p><strong>○ Karşılaştırma örnekleri · Kaynak kontrolü açık.</strong> Kişiyi bağımsız zamir dışında bir de “evim / evin” üzerinden izleyelim. Türkçede ev-im / ev-in, Macarcada ház-am / ház-ad, Fincede talo-ni / talo-si, Güney Keçuvasında wasi-y / wasi-yki. Burada “evin” sözü “senin evin” anlamındadır. Aynı görev farklı seslerle karşılanabilir. <a href="/arsiv?dosya=ana-anne">ANA – ANNE dosyasında</a> bu karşılaştırmayı akrabalık adlarına genişletiyoruz.</p>
 <h2>Beş antik dilde karşılaştırma</h2>
 <p><strong>○ Bütün satırlar açık.</strong> Aşağıdaki dönemler genel dil evreleridir. Tek tek sözcüklerin ilk görüldüğü tarih henüz belirlenmedi. Parantezlerdeki eserler sayfa denetimi için seçildi.</p>
 <ul>
@@ -246,7 +252,10 @@ function Gorus({tas,zamir,ana}) {
     <a className="row" href="/arsiv?dosya=tas">Türkçenin Sıfır Noktası — Kumsaldaki Taşın Doğduğu Dağ<br/><small>Yaşar Kaba · Gazeteci-Yazar</small></a>
     <a className="row" href="/arsiv?dosya=luviler">Luviler Gerçekten Kimdi?<br/><small>TÜDİTAM · Tartışma dosyası</small></a>
     <h2>YKOS Bağımsız Okuma İlkesi</h2>
-    <blockquote>Her araştırmacının tekniği YKOS için önemlidir. Çünkü YKOS kendi okumasını yapar. Her ipucu çözüme götürebilir.<br/><small>Yaşar Kaba · YKOS Kurucusu</small></blockquote><h2>Yayın ilkelerimiz</h2>
+    <blockquote>Her araştırmacının tekniği YKOS için önemlidir. Çünkü YKOS kendi okumasını yapar. Her ipucu çözüme götürebilir.<br/><small>Yaşar Kaba · YKOS Kurucusu</small></blockquote><h2>YKOS dil karşılaştırmalarında kapsam</h2>
+<p>Her karşılaştırmalı dil dosyasında Türk dilinin lehçeleriyle birlikte sondan eklemeli dilleri de inceliyoruz. Amerika’nın yerli dillerine, özellikle Andlar’daki Keçuva ve Aymara örneklerine yer veriyoruz. Bir biçim henüz belgelenememişse soruyu açık bırakıyoruz.</p>
+<p>Kök, iyelik, çoğul ve hâl eklerinin görevlerini ve sırasını ayrı kaydediyoruz. Ön ekleri, bağımsız sözcükleri ve ilgeçleri de kendi görevleriyle gösteriyoruz. Benzer ek sırası tek başına ortak köken veya aktarım yönü belirlemez.</p>
+<h2>Yayın ilkelerimiz</h2>
     <p>Yayın ilkelerimize, hukuka ve kişilik haklarına uygun olarak tarafımıza ulaşan tüm makaleleri yayımlamayı amaçlıyoruz. Yayımlanan makalelerde ifade edilen görüşler yazarlarına aittir.</p>
     <h2>Açık Veri Girişi</h2>
     <p>Yazınızı hazırlayıp cihazınıza indirebilirsiniz. Taslaklar henüz TÜDİTAM’a iletilmiyor.</p>
