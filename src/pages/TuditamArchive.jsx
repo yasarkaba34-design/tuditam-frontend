@@ -35,6 +35,7 @@ export default function TuditamArchive({ onClose = () => { window.location.assig
   ];
 
   const section = new URLSearchParams(window.location.search).get("dosya");
+  if (section==="kumanlar") return <Gorus kuman />;
   if (section==="ana-anne") return <Gorus ana />;
   if (section==="ben-sen-o") return <Gorus zamir />;
   if (section==="gorus" || section==="tas") return <Gorus tas={section==="tas"}/>;
@@ -108,7 +109,7 @@ function LuviDosyasi() {
   </article></main>;
 }
 
-function Gorus({tas,zamir,ana}) {
+function Gorus({tas,zamir,ana,kuman}) {
   return <main className="tdg">
     <style>{`
     .tdg{height:100dvh;overflow:auto;background:#faf6ec;color:#183439;font:19px/1.65 Georgia,serif}
@@ -120,8 +121,36 @@ function Gorus({tas,zamir,ana}) {
     .tdg .row{display:block;padding:18px 0;border-top:1px solid #c4b497;font-weight:bold}
     .tdg blockquote{border-left:3px solid #99512b;margin:30px 0;padding-left:20px;font-size:23px}
     `}</style>
-    <article><nav><a href="/">TÜDİTAM</a><a href="/arsiv">Araştırma Arşivi</a>{(tas || zamir || ana) && <a href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>}</nav>
-    {ana ? <><p><strong>TÜDİTAM · Türkçenin Sıfır Noktası</strong><br/>14 Aralık 2026 · Sürüm 4 · Karşılaştırma ve tartışma</p>
+    <article><nav><a href="/">TÜDİTAM</a><a href="/arsiv">Araştırma Arşivi</a>{(tas || zamir || ana || kuman) && <a href="/arsiv?dosya=gorus">Görüş ve Düşünceler</a>}</nav>
+    {kuman ? <><p><strong>TÜDİTAM · Türkçenin Sıfır Noktası</strong><br/>14 Aralık 2026 · YKOS araştırma dosyası</p>
+<h1>Kumanların izinde 3800 yıllık bir tarih sorusu</h1>
+<h2>MÖ XVIII. yüzyılda Dicle kıyısında bir Kuman Beyliği var mıydı?</h2>
+<p>Bir adın izini sürerken ilk durak bazen iki tarih arasındaki boşluktur. Təvəkgül Nəbioğlu’nun “Kuman Bəyliyi m.ö XVIII əsr.” başlıklı yazısında böyle bir boşluk var. Başlık bizi yaklaşık 3800 yıl öncesine götürüyor. Dicle çevresi için metinde adı ve dönemi birlikte verilen Asur hükümdarlarından I. Tukulti-Ninurta ise yaklaşık beş yüzyıl sonra yaşamıştı.</p>
+<p>Bu aralığı hangi belgeyle aşabiliriz? Önce adın geçtiği satırı, ardından o satırda bir ülkenin, bir halkın ya da bir hükümdarlığın mı anlatıldığını saptamak gerekiyor.</p>
+<p style={{background:"#e7eee9",padding:16}}><b>✓ Metinde görüldü</b> işareti yalnızca Nəbioğlu’nun yazısındaki ifadeyi gösterir. <b>○ Açık</b> işareti, özgün belge veya bağımsız karşılaştırma gerektiren konuları belirtir. Başlıktaki süre araştırılan iddianın zaman derinliğidir.</p>
+<h2>Asur kayıtlarında hangi ad aranıyor?</h2>
+<p><b>✓ Metinde görüldü.</b> Nəbioğlu, I. Tukulti-Ninurta’ya atfettiği anlatıda “qutiləri, (u)qumanları” ifadesini aktarıyor. Bu, Azerbaycan Türkçesindeki aktarım. Parantezdeki u harfini koruyoruz. Sondaki -ları bölümünü çivi yazısındaki adın parçası sayamayız.</p>
+<p><b>○ Açık.</b> Aktarılan bölümün yazıt numarası ile satırı belirtilmemiş. Adın özgün işaretlerini ve farklı okuma önerilerini görmeden bu ifadeyi “Kumanlar” biçiminde kesinleştiremiyoruz. Bir sefer anlatısında iki adın yan yana geçmesi de toplulukların aynı dili konuştuğunu göstermez.</p>
+<p>Yazar ikinci bir örnekte, kısmen hasarlı bir yazıtın I. Tiglat-Pileser’e ihtiyatla atfedildiğini aktarıyor. Ardından hükümdarın Musru seferini anıyor. Hasarlı metnin kime ait olduğunu ve sefer anlatısında hangi adın geçtiğini ayrı ayrı araştırmak gerekir. Birindeki belirsizliği ötekiyle gidermiş sayamayız.</p>
+<h2>Dicle, Kapadokya ve Göyçe</h2>
+<ul><li><b>Dicle’nin doğusu.</b> Yazı, Doğu Habur ile Cudi Dağı arasına işaret ediyor. Emil Forrer’e atfedilen Kipşu ile Zaho yakınındaki Qefşe eşleştirmesi, eski yol güzergâhları ve komşu yer adlarıyla sınanabilir. Forrer’in ilgili yayın sayfası açık.</li>
+<li><b>Kapadokya.</b> Komana bir yer adı olarak incelenmeli. Antik kaynaklarda Pontos’ta da Komana adlı bir merkez bulunduğundan önce hangi şehrin anlatıldığını belirlemeliyiz. Aynı adı taşıyan iki şehri tek kayıt saymak haritayı yanıltır.</li>
+<li><b>Göyçe Gölü çevresi.</b> Metindeki <em>Kamaniu</em> biçimi için Urartu yazıtının numarası, buluntu yeri ve adın cümledeki görevi aranıyor. Yazıtın bulunduğu yerle anlattığı ülke farklı olabilir.</li></ul>
+<h2>YKOS bağımsız okuması · Kök ve hece</h2>
+<p>Önce yazıda karşılaştırılan adları bugünkü Latin harfli biçimleriyle heceliyoruz. Bu işlem özgün işaret dizisinin çözümü veya tarihî kök ayrımı sayılmaz.</p>
+<table style={{width:"100%",textAlign:"left",fontSize:16,color:"#16383b"}}><thead><tr><th>Biçim</th><th>Hece</th><th>İnceleme sorusu</th></tr></thead><tbody>{[["Kuman","ku-man","Hangi dönemde topluluk adı?"],["Koman","ko-man","Aynı adın aktarımı mı?"],["Kaman","ka-man","Yerel eski yazımlar neler?"],["Koban","ko-ban","Hangi coğrafya anlatılıyor?"],["Kuban","ku-ban","Nehir adı ile boy adı ayrılıyor mu?"],["Kumanu","ku-ma-nu","Son ünlünün görevi ne?"],["Kumenu","ku-me-nu","Özgün işaretler nasıl okunuyor?"],["Komana","ko-ma-na","Hangi antik kent?"]].map(r=><tr key={r[0]}>{r.map((v,j)=><td key={j} style={{background:"#e7eee9",padding:6}}>{v}</td>)}</tr>)}</tbody></table>
+<p><em>Ku-man</em> diye hecelemek KU ve MAN parçalarının ayrı anlamlar taşıdığını göstermez. Aynı biçimde <em>Kuban</em> ile <em>Kuman</em> arasındaki b ve m farkının düzenli bir ses ilişkisi olup olmadığını başka sözcük çiftlerinde de sınamak gerekir.</p>
+<h2>Sarı saç, taş heykeller ve Orta Çağ Kumanları</h2>
+<p>Nəbioğlu, Firudin Ağasıoğlu’nun <em>Doqquz Bitik</em> çalışmasına dayanarak Kuman adını sarı ve açık renk bildiren adlandırmalarla ilişkilendiriyor. Bir topluluğa komşularının verdiği ad ile o topluluğun kendisine verdiği ad farklı olabilir. “Sarışın” açıklamasını sınarken her adın hangi dilde, kimin için ve hangi tarihte kullanıldığını kaydetmeliyiz.</p>
+<p>Yazıda bir elinde kap tutan, öteki eli kemerinde betimlenen taş heykeller de karşılaştırılıyor. Hakkâri’deki bir taş ile Avrasya bozkırındaki bir heykeli yan yana koyduğumuzda önce ellerin konumunu, kabın biçimini, buluntu bağlamını ve tarihlendirmeyi karşılaştırabiliriz. Heykelin dili ve onu yapan topluluğun kimliği için ayrıca belge gerekir.</p>
+<p>Orta Çağ Kuman-Kıpçak Türkçesi için <em>Codex Cumanicus</em> gibi bir dil kaynağı var. Bu söz varlığını Türk dilinin 30 lehçesiyle karşılaştırmak mümkün. Antik Dicle topluluğuna aynı dili atfetmek içinse aradaki yüzyıllara ait bağımsız dil tanıklıkları gerekiyor. Bu sürümde 30 lehçelik tarama sonucu veya göç yönü açıklamıyoruz.</p>
+<h2>Kaynakların durumu</h2>
+<p><b>İncelenen metin</b> · Təvəkgül Nəbioğlu, “Kuman Bəyliyi m.ö XVIII əsr.”, iletilen Azerbaycan Türkçesi metin. İlk yayın yeri ve tarihi belirtilmemiştir. Buradaki yazı TÜDİTAM’ın bağımsız değerlendirmesidir.</p>
+<p><b>Yazarın temel kaynağı</b> · Firudin Ağasıoğlu, <em>Doqquz Bitik</em>, III. Bitik. İlgili baskı ve sayfalar henüz karşılaştırılmadı. Metindeki genel ansiklopedi ve Vikipedi atıfları için madde bilgileri eksik.</p>
+<p><b>○ Birincil metinleri bulmak için</b> · A. Kirk Grayson’ın Asur kraliyet yazıtları dizisindeki RIMA 1 ve RIMA 2 ciltleri ile <a href="https://oracc.museum.upenn.edu/">ORACC</a> metin arşivi tarama yollarıdır. MÖ XVIII. yüzyıl iddiası için ayrıca o döneme tarihlenen bağımsız bir kayıt aranıyor.</p>
+<blockquote>MÖ XVIII. yüzyıla tarihlenen hangi belgede bu ad geçiyor? Metin bir ülke adı mı veriyor, yoksa bir hükümdar ve yönetimden de söz ediyor mu?</blockquote>
+<p>Özgün işaret, belge numarası, satır, çeviri ve farklı okuma önerileri bu soruyu ilerletebilir. Kuman bağlantısını destekleyen ve ona itiraz eden tanıklıklara aynı ölçütlerle yer veriyoruz.</p>
+<a href="/arsiv?dosya=gorus">Görüş ve Düşünceler’e dön</a></> : ana ? <><p><strong>TÜDİTAM · Türkçenin Sıfır Noktası</strong><br/>14 Aralık 2026 · Sürüm 4 · Karşılaştırma ve tartışma</p>
 <h1>ANA – ANNE</h1><h2>Evde annemize nasıl sesleniyoruz?</h2>
 <p>Bir çocuğun kapıdan girer girmez “Anne!” diye seslendiğini düşünün. Aynı çocuk okulda “Annem bugün çalışıyor” diyor. Birinde annesine sesleniyor, ötekinde onu bir başkasına anlatıyor. Sizin evinizde bu iki durumda da aynı sözcük mü kullanılırdı?</p>
 <p>Türk dilinin farklı lehçelerinden anne adlarını bir araya getiren bir görsel, bu soruyu araştırmak için elimize 21 örnek verdi. Bir sütunda tek bir söz var, başka birinde üç. Bu çeşitliliğin ne kadarı bölgeye, ne kadarı kuşağa, ne kadarı kimin kime seslendiğine bağlı?</p>
@@ -247,7 +276,7 @@ function Gorus({tas,zamir,ana}) {
     <blockquote>Bilim, soruların özgürce sorulduğu yerde gelişir.</blockquote>
     <p>TÜDİTAM olarak dil, tarih, arkeoloji, kültür ve uygarlık alanlarında çalışan akademisyenlere, yazarlara, araştırmacılara ve bu konulara ilgi duyan herkese sayfalarımızı açıyoruz.</p>
     <p>Görüşlerimize katılanlar kadar karşı çıkanların da düşüncelerini önemsiyoruz. Eleştirilere, alternatif tezlere ve bilimsel tartışmalara yer veriyoruz.</p>
-    <h2>Tüm makaleler</h2><a className="row" href="/arsiv?dosya=ana-anne">ANA – ANNE · Evde annemize nasıl sesleniyoruz?<br/><small>14 Aralık 2026 · 21 lehçe kaydı · MAMA yöre araştırması · Amerika, Asya ve Avrupa</small></a>
+    <h2>Tüm makaleler</h2><a className="row" href="/arsiv?dosya=kumanlar">Kumanların izinde 3800 yıllık bir tarih sorusu<br/><small>14 Aralık 2026 · Dicle, Kapadokya ve Göyçe · Araştırmaya açık</small></a><a className="row" href="/arsiv?dosya=ana-anne">ANA – ANNE · Evde annemize nasıl sesleniyoruz?<br/><small>14 Aralık 2026 · 21 lehçe kaydı · MAMA yöre araştırması · Amerika, Asya ve Avrupa</small></a>
 <a className="row" href="/arsiv?dosya=ben-sen-o">BEN – SEN – O · Türk dilinin 30 lehçesinde kişi zamirleri<br/><small>14 Aralık 2026 · Beş antik dille karşılaştırma · Görüşe açık</small></a>
     <a className="row" href="/arsiv?dosya=tas">Türkçenin Sıfır Noktası — Kumsaldaki Taşın Doğduğu Dağ<br/><small>Yaşar Kaba · Gazeteci-Yazar</small></a>
     <a className="row" href="/arsiv?dosya=luviler">Luviler Gerçekten Kimdi?<br/><small>TÜDİTAM · Tartışma dosyası</small></a>
