@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import SearchBar from "../components/SearchBar";
 import { translations } from "../data/i18n";
 import YKOSLabMatrix from '../components/YKOSLabMatrix';
-import TuditamHero from "../components/TuditamHero";
 
 // 11'Lİ YKOS AFİŞ & MANİFESTO VERİ LİSTESİ
 const YKOS_POSTERS = [
@@ -355,9 +354,6 @@ export default function YKOSDashboard({
           </div>
         )}
       </div>
-
-      {/* TÜDİTAM DİJİTAL ARŞİV VİDEO MANŞETİ */}
-      <TuditamHero />
 
       {/* 2. DİNAMİK ARAMA BARI */}
       <div style={{ marginBottom: "12px" }}>
