@@ -442,6 +442,14 @@ export default function YKOSDashboard({
               <span style={{ background: "#ffd700", color: "#000", fontSize: "8.5px", fontWeight: "900", padding: "2px 6px", borderRadius: "3px" }}>{t.publishBadge || "YAYIN"}</span>
             </div>
 
+            {currentLang === "TR" && (
+              <a href="/haftalik-akademik-secki-2026-12-18.html" style={{ display: "block", color: "#f8fafc", background: "linear-gradient(135deg,#13243b,#0c1628)", padding: "12px", border: "1px solid rgba(255,215,0,.45)", borderLeft: "4px solid #ffd700", borderRadius: "7px", lineHeight: 1.45, textDecoration: "none" }}>
+                <span style={{ display: "block", color: "#ffd700", fontSize: "0.72rem", fontWeight: 900 }}>HAFTALIK AKADEMİK SEÇKİ · 18 ARALIK 2026</span>
+                <strong style={{ display: "block", marginTop: "3px" }}>YKOS / TÜDİTAM Haftalık Analiz Raporu</strong>
+                <span style={{ display: "block", color: "#cbd5e1", fontSize: "0.68rem", marginTop: "3px" }}>Kaynak doğrulama, dil, tarih, arkeoloji ve yöntemsel değerlendirme</span>
+              </a>
+            )}
+
             {rightColumnItems.map((item, idx) => {
               const itemImg = item.image || item.gorsel || item.imageUrl || item.resim;
               return (
