@@ -38,6 +38,12 @@ export default function ArchivePanel({ archive, onClose }) {
             <h3>{activeItem.title}</h3>
             <p className="archive-description">{activeItem.description}</p>
 
+            {activeItem.link && (
+              <a className="download-btn" href={activeItem.link}>
+                Tam metni aç
+              </a>
+            )}
+
             {activeItem.file && (
               <a
                 className="download-btn"

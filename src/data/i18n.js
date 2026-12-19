@@ -1,4 +1,6 @@
 // src/data/i18n.js
+import { ykos2025_2026ArchiveReport } from "./archiveReports";
+
 export const translations = {
   TR: {
     menu: "MENÜ",
@@ -37,6 +39,7 @@ export const translations = {
       atlases: "Atlaslar"
     },
     cards: [
+      ykos2025_2026ArchiveReport,
       { id: "C-1", title: "ANADOLU TARİHÇESİNDE HİLAL-YILDIZ DAMGASI", desc: "Bu dosya, Hilal-Yıldız damgasının Anadolu kültür tarihindeki erken kök safhası, sembolik kozmik denge kavramını içerir.", isNew: true },
       { id: "C-2", title: "ANADOLU DAMGALARI KAPSAMINDA DEĞERLENDİRME", desc: "Anadolu damgaları kronolojisi, arkeolojik bağlamı, geometrik yapı ve kökensel ilişkileriyle veritabanında sunulmuştur.", isNew: true },
       { id: "C-3", title: "HAYAT AĞACI", desc: "Hayat Ağacı damgası Urartu botanik dikey yükseliş aksı ve tarihsel kronolojisiyle Sembol Atlası'ndadır.", isNew: true },
@@ -49,6 +52,7 @@ export const translations = {
       { id: "M-8", title: "Göbeklitepe T-Sütunu YKOS Okuması", desc: "Şanlıurfa Göbeklitepe T-Sütunları üzerindeki erken sembol ve damga morfolojisi.", isNew: false }
     ],
     verifiedItems: [
+      ykos2025_2026ArchiveReport,
       { id: "M-2", title: "Anadolu'nun 12.000 Yıllık Kültür Katmanları", desc: "YKOS dil ve sembol matrisi tam metin araştırma dosyası.", tag: "KÜLLİYAT", icon: "📚" },
       { id: "M-1", title: "Sembolik Sahiplenme ve Adaptasyon", desc: "İkonografik formlar ve epigrafik katmanların tarihsel analizi.", tag: "MAKALE", icon: "🏛️" },
       { id: "ACIK-VERI", title: "Açık Veri & Araştırma Dökümleri", desc: "Kaya resimleri, petroglifler ve yalın bulgu kayıt havuzu.", tag: "AÇIK VERİ", icon: "🌐" },

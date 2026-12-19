@@ -1,6 +1,8 @@
 // src/data/ykosDataService.js
+import { ykos2025_2026ArchiveReport } from "./archiveReports";
 
 export const defaultArchiveArticles = [
+  ykos2025_2026ArchiveReport,
   // ==========================================
   // 1. SOL SÜTUN: TEMEL DAMGA & ÇÖZÜMLEME
   // ==========================================

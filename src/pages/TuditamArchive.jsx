@@ -3,13 +3,15 @@ import ArchivePanel from "../components/ArchivePanel";
 import { defaultArchiveArticles } from "../data/ykosDataService";
 
 function toArchiveItem(item, index, isLocal = false) {
+  const id = item.id || `local-${index}`;
   return {
-    id: item.id || `local-${index}`,
+    id,
     title: item.title || item.baslik || "Başlıksız kayıt",
     type: item.category || item.kategori || item.type || "Araştırma kaydı",
     date: item.date || item.tarih || item.createdAt || "",
     description: item.summary || item.ozet || item.description || item.desc || "",
     file: item.fileUrl || item.dosyaUrl || "",
+    link: `/read/${encodeURIComponent(String(id))}`,
   };
 }
 
